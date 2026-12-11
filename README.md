@@ -13,23 +13,21 @@ Honest lines preserved throughout: the live Commander connection is still in
 progress, the demo runs on a simulated feed, BNK Oil is a pilot, not a paying
 customer, and pricing is a hypothesis confirmed in writing before switch-on.
 
-## Recommended hosting: same private repo + Render (code stays private)
+## Hosting: GitHub Pages (live since Dec 9, 2026)
 
-The site lives in its own folder so it can be pushed without touching the app:
+Public repo `vsrholdingsrv/vsr-inventory-website`, Pages enabled (Deploy from
+branch, main, root). Public link: `https://vsrholdingsrv.github.io/vsr-inventory-website/`.
+Anyone with the link can read the page — and anyone can also read the site's code.
+Render was skipped (sign-in card unanswered Dec 9); the app repo also holds a
+copy of the site in its `website/` folder (commit 9b8125c).
 
-1. Copy this folder to `website/` inside the private repo `vsrholdingsrv/vsr-inventory`.
-2. In Render, create a new Static Site from that repo, publish directory `website/`.
-3. Render gives a public link (e.g. `https://vsr-inventory-website.onrender.com`).
-   Share that link freely — visitors can only read the page; the code stays private
-   and the working app at `vsr-inventory-1.onrender.com` is untouched.
+## Images
 
-## Alternative: new public repo + GitHub Pages (code becomes public)
-
-1. Create a new public repo (e.g. `vsrholdingsrv/vsr-inventory-website`), push this
-   folder to it.
-2. Enable GitHub Pages (Settings → Pages → Deploy from branch, main, root).
-3. Public link: `https://vsrholdingsrv.github.io/vsr-inventory-website/`.
-   Anyone with the link can read the page — and anyone can also read the site's code.
+`images/hero-aisle.jpg` — bright store aisle (Pexels), used as the hero
+background under a dark overlay. `images/pilot-store.webp` — generic gas
+station + convenience store (stock), shown in the pilot section as an
+illustrative photo, captioned as not a photo of BNK Oil. Both are stock
+imagery for illustration; the footer says so.
 
 ## Updating it
 
