@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 
 <main class="wrap">
 <div class="hero">
-<div class="status"><b>Status, stated plainly:</b> our Verifone Horizon discovery call with Jason Williams is booked for <b>Tuesday, January 5, 2027, 12:00–12:30 PM EST</b>. The live Commander connection is still in progress — the demo below runs on a simulated Commander feed, not a live store connection.</div>
+<div class="status"><b>Status, stated plainly:</b> our Verifone Horizon discovery call is booked for <b>January 2027</b>. The live Commander connection is still in progress — the demo below runs on a simulated Commander feed, not a live store connection.</div>
 <h1>Know what’s on your shelves. Live.</h1>
 <p class="lede">VSR Inventory tracks every delivery in, every sale and write-off out, and shows true in-store stock in real time — now with invoice scanning, price book and promotions pushed to the register, fuel, lottery, ordering and daily close. Built for independent convenience stores running Verifone Commander.</p>
 <div class="badges"><span class="badge">In / Out / On hand — one ledger, always current</span><span class="badge">New in Dec 2026 — invoice scan · deals · fuel · lottery</span><span class="badge">Auburn Hills, MI — Michigan company, Michigan pilot</span></div>
@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 <li><b>Test receiving</b> — and logging waste / damage.</li>
 <li><b>Parallel run for a full day.</b> Commander stays the register of record.</li>
 <li><b>Go-live sign-off</b> — when totals match. Owner + VASC + VSR.</li>
-<li><b>Every day after — live.</b> No CSV uploads, no end-of-day exports.</li>
+<li><b>Every day after — live.</b> No end-of-day exports once the live connection is certified.</li>
 </ol>
 </section>
 
@@ -120,8 +120,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 <div class="card"><h3>Lottery games &amp; packs</h3><p>Pack by pack — activated, sold, tickets left.</p></div>
 <div class="card"><h3>Ordering — suppliers &amp; purchase orders</h3><p>Raise an order, receive against the invoice, quantities post to on-hand.</p></div>
 <div class="card"><h3>Daily close from actual transactions</h3><p>Over / short / exact known before lock-up.</p></div>
-<div class="card"><h3>Billing, built in</h3><p>Core $49–$79 and Pro $99–$149 per store per month — launch pricing being validated with pilot stores.</p></div>
-<div class="card"><h3>Logins &amp; roles</h3><p>Owner, manager and employee accounts. Employees see only their store — no money screens, no other stores. Every sign-in and change is audit-logged.</p></div>
+<div class="card"><h3>Simple per-store pricing</h3><p>Core $49–$79 and Pro $99–$149 per store per month — launch pricing being validated with pilot stores.</p></div>
+<div class="card"><h3>Logins &amp; roles</h3><p>Owner, manager and employee accounts. Employees see only their store — no money screens, no other stores. Key sign-ins and changes are audit-logged for the owner.</p></div>
 <div class="card"><h3>Profit &amp; shrinkage reports</h3><p>Revenue, cost of goods, gross margin and losses by type — today, 7 days or 30 days, downloadable as CSV.</p></div>
 <div class="card"><h3>CSV sales import bridge</h3><p>Until live Commander sync is certified, import the register's sales export: preview first, duplicates refused, stock never goes negative.</p></div>
 <div class="card"><h3>Invites &amp; password recovery</h3><p>Invite staff by link — they set their own password. Forgot-password links work once and expire in an hour.</p></div>
@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 <ul class="timeline">
 <li><span class="st">DONE — NOV 22, 2026</span><br><b>Working prototype.</b> Simulated feed: item-level sales, voids and returns. No card data.</li>
 <li><span class="st">DONE — NOV 22, 2026</span><br><b>Horizon Partner Program application submitted.</b> VSR HOLDINGS L.L.C, Technology &amp; Integrations partner, semi-integration.</li>
-<li class="next"><span class="st">IN PROGRESS</span><br><b>Partner review, NDA and API access.</b> Discovery call with Jason Williams, Tue Jan 5, 2027, 12:00–12:30 PM EST — then Commander interface docs and credentials. No live connection until certification.</li>
+<li class="next"><span class="st">IN PROGRESS</span><br><b>Partner review, NDA and API access.</b> Discovery call booked for January 2027 — then Commander interface docs and credentials. No live connection until certification.</li>
 <li><span class="st">NEXT</span><br><b>Production connector and certification.</b></li>
 <li><span class="st">PILOT</span><br><b>Pilot launch, then open enrollment.</b></li>
 </ul>
@@ -210,12 +210,12 @@ function logWaste(){var it=items[Math.floor(Math.random()*items.length)];if(it.o
 function toggleFeed(){paused=!paused;document.getElementById("pauseBtn").textContent=paused?"Resume auto feed":"Pause auto feed";if(paused){clearInterval(feedTimer)}else{feedTimer=setInterval(ringSale,9000)}}
 function sendEnquiry(e){e.preventDefault();
 var btn=document.getElementById("f-submit"),status=document.getElementById("f-status");
-btn.disabled=true;btn.textContent="Sending…";status.textContent="Sending your message…";
+btn.disabled=true;btn.textContent="Sending…";status.textContent="Sending your message… the first message of the day can take up to about 30 seconds while our server wakes up — please keep this page open.";var ctl=("AbortController" in window)?new AbortController():null;var timer=ctl?setTimeout(function(){ctl.abort()},60000):null;
 var payload={name:document.getElementById("f-name").value,store:document.getElementById("f-store").value,email:document.getElementById("f-email").value,phone:document.getElementById("f-phone").value,message:document.getElementById("f-msg").value,website:document.getElementById("f-website").value};
-fetch("https://vsr-inventory.onrender.com/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+fetch("https://vsr-inventory.onrender.com/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
 .then(function(r){if(!r.ok)throw new Error("bad status "+r.status);return r.json()})
-.then(function(){btn.textContent="Message sent ✓";status.textContent="Thank you — your message reached us. We reply within one business day.";document.getElementById("enquiry").reset()})
-.catch(function(){btn.disabled=false;btn.textContent="Send message";status.textContent="That did not go through — please call (989) 444-2088 or email vsrholdingsrv@gmail.com."});
+.then(function(){if(timer)clearTimeout(timer);btn.textContent="Message sent ✓";status.textContent="Thank you — your message reached us. We reply within one business day.";document.getElementById("enquiry").reset()})
+.catch(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.textContent="Send message";status.textContent="That did not go through — please call (989) 444-2088 or email vsrholdingsrv@gmail.com."});
 return false;}
 render();
 log("ALERT","alert","Whole Milk crossed reorder point (8).");
