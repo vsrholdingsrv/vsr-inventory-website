@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VSR Inventory — Know what’s on your shelves. Live.</title>
+<title>VSR Inventory — Know what’s on your shelves.</title>
 <meta name="description" content="Live inventory for independent convenience stores running Verifone Commander. Item-level sales only, no card data.">
 <style>
 :root{--ink:#14202b;--mut:#5b6b7a;--line:#e3e8ed;--bg:#f7f9fb;--card:#fff;--teal:#0e7c6b;--teal-d:#0a5f52;--amber:#b7791f;--red:#b3372e;--green:#1e7d32}
@@ -50,17 +50,18 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 <body>
 <header><div class="nav">
 <a class="brand" href="#">VSR·INVENTORY<small>BY VSR HOLDINGS L.L.C</small></a>
-<a class="nl" href="#demo">Live demo</a><a class="nl" href="#how">How it works</a><a class="nl" href="#launch">Launch steps</a><a class="nl" href="#features">Features</a><a class="nl" href="#pricing">Pricing</a>
+<a class="nl" href="#demo">Interactive demo</a><a class="nl" href="#how">How it works</a><a class="nl" href="#launch">Launch steps</a><a class="nl" href="#features">Features</a><a class="nl" href="#pricing">Pricing</a>
+<a class="nl" href="https://vsr-inventory-1.onrender.com">Open app</a>
 <a class="cta" href="#contact">Contact us</a>
 </div></header>
 
 <main class="wrap">
 <div class="hero">
 <div class="status"><b>Status, stated plainly:</b> our Verifone Horizon discovery call is booked for <b>January 2027</b>. The live Commander connection is still in progress — the demo below runs on a simulated Commander feed, not a live store connection.</div>
-<h1>Know what’s on your shelves. Live.</h1>
-<p class="lede">VSR Inventory tracks every delivery in, every sale and write-off out, and shows true in-store stock in real time — now with invoice scanning, price book and promotions pushed to the register, fuel, lottery, ordering and daily close. Built for independent convenience stores running Verifone Commander.</p>
+<h1>Know what’s on your shelves.</h1>
+<p class="lede">VSR Inventory tracks every delivery in, every sale and write-off out, and shows true in-store stock in real time — now with invoice scanning, simulated price-book updates and promotions, fuel, lottery, ordering and daily close. Built for independent convenience stores running Verifone Commander.</p>
 <div class="badges"><span class="badge">In / Out / On hand — one ledger, always current</span><span class="badge">New in Dec 2026 — invoice scan · deals · fuel · lottery</span><span class="badge">Auburn Hills, MI — Michigan company, Michigan pilot</span></div>
-<p><a class="btn" href="#demo">Watch the live demo</a><a class="btn ghost" href="#contact">Ask about the pilot</a></p>
+<p><a class="btn" href="#demo">Try the simulated demo</a><a class="btn ghost" href="#contact">Ask about the pilot</a></p>
 </div>
 
 <section id="demo">
@@ -79,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 <p class="sub">On-hand is calculated, never typed.</p>
 <div class="grid">
 <div class="card"><h3>1 · In — Receiving</h3><p>Deliveries checked in, not guessed. Case and unit quantities, shorts and damages flagged, cost captured — with the option to photograph the supplier invoice instead of retyping it.</p></div>
-<div class="card"><h3>2 · Out — Sales &amp; waste</h3><p>Every exit has a reason. Commander sales come in automatically, waste, expiry, damage and breakage are logged by reason code, voids and returns are reconciled, and promotions apply automatically at the till.</p></div>
+<div class="card"><h3>2 · Out — Sales &amp; waste</h3><p>Every exit has a reason. Sales are imported from CSV while live Commander synchronization is pending, waste, expiry, damage and breakage are logged by reason code, voids and returns are reconciled, and promotions can be tested in the simulated terminal.</p></div>
 <div class="card"><h3>3 · Live — Stock &amp; counts</h3><p>The shelf, as it stands now. Low-stock alerts, blind cycle counts, a reorder list built from actual movement, and a daily close computed from actual transactions.</p></div>
 </div>
 </section>
@@ -113,15 +114,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 </div>
 <h3 style="margin-top:26px">New in December 2026</h3>
 <div class="grid">
-<div class="card"><h3>Invoice scan</h3><p>Photo in, exact lines out. Lines post as a draft only until reviewed and confirmed. No retyping, no CSV.</p></div>
-<div class="card"><h3>Price book push to the register</h3><p>Price changes pushed to Commander, with an audit trail.</p></div>
+<div class="card"><h3>Invoice scan</h3><p>Photograph an invoice, then check and correct the extracted lines. Lines post as a draft only until reviewed and confirmed. No retyping, no CSV.</p></div>
+<div class="card"><h3>Price book simulator</h3><p>Review and test price changes with an audit trail. Automatic updates to a real register remain pending Verifone.</p></div>
 <div class="card"><h3>Promotions that ring themselves</h3><p>Buy N get M free, multibuy and percent-off — the saving shows on the sale.</p></div>
 <div class="card"><h3>Fuel tanks &amp; deliveries</h3><p>Tanks, deliveries and gauge readings, with expected-vs-actual variance.</p></div>
 <div class="card"><h3>Lottery games &amp; packs</h3><p>Pack by pack — activated, sold, tickets left.</p></div>
 <div class="card"><h3>Ordering — suppliers &amp; purchase orders</h3><p>Raise an order, receive against the invoice, quantities post to on-hand.</p></div>
 <div class="card"><h3>Daily close from actual transactions</h3><p>Over / short / exact known before lock-up.</p></div>
 <div class="card"><h3>Simple per-store pricing</h3><p>Core $49–$79 and Pro $99–$149 per store per month — launch pricing being validated with pilot stores.</p></div>
-<div class="card"><h3>Logins &amp; roles</h3><p>Owner, manager and employee accounts. Employees see only their store — no money screens, no other stores. Key sign-ins and changes are audit-logged for the owner.</p></div>
+<div class="card"><h3>Logins &amp; roles</h3><p>Owner, manager and employee accounts. Employees work in their assigned store; owner reports, billing and user administration stay restricted. Key sign-ins and changes are audit-logged for the owner.</p></div>
 <div class="card"><h3>Profit &amp; shrinkage reports</h3><p>Revenue, cost of goods, gross margin and losses by type — today, 7 days or 30 days, downloadable as CSV.</p></div>
 <div class="card"><h3>CSV sales import bridge</h3><p>Until live Commander sync is certified, import the register's sales export: preview first, duplicates refused, stock never goes negative.</p></div>
 <div class="card"><h3>Invites &amp; password recovery</h3><p>Invite staff by link — they set their own password. Forgot-password links work once and expire in an hour.</p></div>
@@ -137,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 <h2>Per store. Per month. That’s it.</h2>
 <p class="sub">Priced for independent stores, not chains. No per-register fees, no percentage of sales.</p>
 <div class="grid">
-<div class="card"><h3>Core</h3><p class="price">$49–$79 <span style="font-size:15px;font-weight:400">/ store / month</span></p><p>For a single store getting its stock under control.</p><ul><li>Live stock from Commander sales</li><li>Delivery receiving &amp; cost history</li><li>Waste / damage logging by reason</li><li>Low-stock alerts &amp; reorder list</li><li>1 store, all registers included</li></ul><p><a href="#contact">Ask about Core →</a></p></div>
+<div class="card"><h3>Core</h3><p class="price">$49–$79 <span style="font-size:15px;font-weight:400">/ store / month</span></p><p>For a single store getting its stock under control.</p><ul><li>Stock tracking from receiving and imported sales</li><li>Delivery receiving &amp; cost history</li><li>Waste / damage logging by reason</li><li>Low-stock alerts &amp; reorder list</li><li>1 store, all registers included</li></ul><p><a href="#contact">Ask about Core →</a></p></div>
 <div class="card"><h3>Pro</h3><p class="price">$99–$149 <span style="font-size:15px;font-weight:400">/ store / month</span></p><p>For stores that count often and watch margin closely.</p><ul><li>Everything in Core</li><li>Blind cycle counts with variance reports</li><li>Shrink and waste analytics by category</li><li>Day-close reconciliation view</li><li>Priority support from the founder</li></ul><p><a href="#contact">Ask about Pro →</a></p></div>
 </div>
 <p class="fine">These ranges are our launch pricing hypothesis, currently being validated with pilot stores. Final pricing for your store is confirmed in writing before anything is switched on — no surprises after the fact.</p>
@@ -156,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 <label for="f-msg">What would you like to know?</label><textarea id="f-msg" rows="4" required></textarea>
 <input id="f-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <p style="margin-top:14px"><button type="submit" id="f-submit">Send message</button></p>
-<p class="fine" id="f-status">Sent straight to us from this page — no email app needed. We reply within one business day.</p>
+<p class="fine" id="f-status" role="status" aria-live="polite">Sent straight to us from this page — no email app needed. We reply within one business day.</p>
 </form>
 </div>
 </section>
@@ -193,9 +194,9 @@ document.getElementById("k-value").textContent=money(value);
 document.getElementById("k-low").textContent=low;
 }
 function log(tag,cls,text){var ul=document.getElementById("ledger");var li=document.createElement("li");li.innerHTML="<time>"+nowTime()+"</time><span class='tag "+cls+"'>"+tag+"</span>"+text;ul.prepend(li);while(ul.children.length>6)ul.removeChild(ul.lastChild);}
-function ringSale(){var it=items[Math.floor(Math.random()*items.length)];if(it.onhand<=0){log("ALERT","alert",it.name+" is out of stock.");return}var q=it.name.indexOf("Coca-Cola")===0?2:1;it.onhand=Math.max(0,it.onhand-q);render();log("SALE","sale",it.name+" ×"+q+" ("+money(it.price*q)+") · Commander Reg 1");if(it.onhand<=it.par)log("ALERT","alert",it.name+" crossed reorder point ("+it.onhand+").");}
+function ringSale(){var it=items[Math.floor(Math.random()*items.length)];if(it.onhand<=0){log("ALERT","alert",it.name+" is out of stock.");return}var q=it.name.indexOf("Coca-Cola")===0?2:1;q=Math.min(q,it.onhand);it.onhand-=q;render();log("SALE","sale",it.name+" ×"+q+" ("+money(it.price*q)+") · Commander Reg 1");if(it.onhand<=it.par)log("ALERT","alert",it.name+" crossed reorder point ("+it.onhand+").");}
 function receiveDelivery(){var it=items[Math.floor(Math.random()*items.length)];it.onhand+=12;render();log("IN","in","Morning delivery — "+it.name+" +12 against invoice #4471.");}
-function logWaste(){var it=items[Math.floor(Math.random()*items.length)];if(it.onhand<=0)return;it.onhand-=1;render();log("COUNT","count","Waste / damage logged — "+it.name+" ×1 (reason: damage).");}
+function logWaste(){var it=items[Math.floor(Math.random()*items.length)];if(it.onhand<=0){log("ALERT","alert",it.name+" is out of stock — no waste recorded.");return}it.onhand-=1;render();log("WASTE","count","Waste / damage logged — "+it.name+" ×1 (reason: damage).");}
 function toggleFeed(){paused=!paused;document.getElementById("pauseBtn").textContent=paused?"Resume auto feed":"Pause auto feed";if(paused){clearInterval(feedTimer)}else{feedTimer=setInterval(ringSale,9000)}}
 function sendEnquiry(e){e.preventDefault();
 var btn=document.getElementById("f-submit"),status=document.getElementById("f-status");
@@ -203,7 +204,7 @@ btn.disabled=true;btn.textContent="Sending…";status.textContent="Sending your 
 var payload={name:document.getElementById("f-name").value,store:document.getElementById("f-store").value,email:document.getElementById("f-email").value,phone:document.getElementById("f-phone").value,message:document.getElementById("f-msg").value,website:document.getElementById("f-website").value};
 fetch("https://vsr-inventory.onrender.com/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
 .then(function(r){if(!r.ok)throw new Error("bad status "+r.status);return r.json()})
-.then(function(){if(timer)clearTimeout(timer);btn.textContent="Message sent ✓";status.textContent="Thank you — your message reached us. We reply within one business day.";document.getElementById("enquiry").reset()})
+.then(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.textContent="Send another message";status.textContent="Thank you — your message reached us. We reply within one business day.";document.getElementById("enquiry").reset()})
 .catch(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.textContent="Send message";status.textContent="That did not go through — please call (989) 444-2088 or email vsrholdingsrv@gmail.com."});
 return false;}
 render();
